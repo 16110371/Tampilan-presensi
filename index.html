@@ -291,7 +291,7 @@ body{
 </div>
 
 <div class="footer">
-	Powered by <span class="by-name">Nama Anda</span> © 2026
+	Powered by <span class="by-name">Nama Anda</span> © <span id="year"></span>
 </div>
 
 
@@ -306,6 +306,8 @@ function updateClock(){
 }
 setInterval(updateClock,1000);
 updateClock();
+
+document.getElementById("year").innerText = new Date().getFullYear();
 </script>
 
 <!-- Fullscreen & Auto Fokus & Hide Keyboard -->
