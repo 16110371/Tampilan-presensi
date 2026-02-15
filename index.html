@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="logo-garjo-smk.png">
+<link rel="apple-touch-icon" href="logo-garjo-smk.png">
+
+<title>Sistem Presensi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+	margin:0;
+	height:100dvh;
+	display:flex;
+	flex-direction:column;
+	background:linear-gradient(135deg,#3287ce,#0b4f8a);
+	color:white;
+	overflow:auto;
+}
+
+/* HEADER */
+.header{
+	height:72px; 
+	display:flex;
+	justify-content:flex-end;
+	align-items:flex-start;
+	padding:30px 24px 0; 
+	position:relative;
+	flex-shrink:0;
+}
+
+.logo-mitra-wrap{
+	position:absolute;
+	left:50%;
+	transform:translateX(-50%);
+	top:30px; 
+	height:28px;
+	max-width:200px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+}
+
+.logo-mitra{
+	max-height:100%;
+	max-width:100%;
+	object-fit:contain;
+}
+
+.menu{
+	width:26px;
+	height:3px;
+	background:white;
+	box-shadow:0 7px 0 white,0 14px 0 white;
+	border-radius:3px;
+}
+
+/* TITLE */
+.title{
+	text-align:center;
+	margin:20px 0 50px;
+	flex-shrink:0;
+}
+
+.title h1{
+	margin:0;
+	font-size:clamp(22px,5vw,40px);
+	font-weight:800;
+}
+
+.title h2{
+	margin:0;
+	font-size:clamp(18px,4.5vw,35px);
+	font-weight:800;
+	color:#8BFF00;
+}
+
+/* WRAPPER */
+.wrapper{
+	flex:1;
+	display:grid;
+	grid-template-columns:2fr 1fr;
+	gap:clamp(14px,3vw,30px);
+
+	padding:0 clamp(16px,8vw,140px);
+
+	max-width:1400px;
+	width:100%;
+	margin:auto;
+
+	align-content:start;
+	min-height:0;
+}
+
+/* CARD */
+.card{
+	background:rgba(255,255,255,.08);
+	border-radius:16px;
+	padding:18px;
+	backdrop-filter:blur(10px);
+	border:1px solid rgba(255,255,255,.18);
+	box-shadow:0 12px 24px rgba(0,0,0,.25);
+}
+
+/* LEFT */
+.left-card{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:22px;
+}
+
+.logo-circle{
+	width:190px;
+	height:190px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+    padding:0;        
+	width:auto;
+}
+
+.logo-circle img{
+	width:clamp(90px,18vw,160px);
+}
+
+.separator{
+	width:3px;
+	height:150px;
+	background:white;
+}
+
+.time{
+	font-size:clamp(20px,4vw,30px);
+	font-weight:800;
+	text-align:left;
+}
+
+.date{
+	font-size:clamp(16px,3vw,22px);
+	font-weight:700;
+	color:#8BFF00;
+}
+
+.scan-bar{
+	margin-top:14px;
+	height:36px;
+	border-radius:12px;
+	background:rgba(255,255,255,.25);
+	border:none;
+	outline:none;
+	padding:0 14px;
+	font-size:16px;
+	font-weight:600;
+	color:#ffffff;
+	width:clamp(140px,30vw,260px);
+	caret-color:#ffffff;
+}
+
+.scan-bar::placeholder{
+	color:rgba(255,255,255,.55); 
+	font-weight:500;
+}
+
+
+/* RIGHT */
+.right-card{
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+	text-align:center;
+}
+
+.right-card h3{
+	font-size:20px;
+	margin:0 0 8px;
+}
+
+.profile{
+	width:clamp(90px,18vw,120px);
+	height:clamp(110px,22vw,150px);
+	object-fit:cover;
+	border-radius:10px;
+	background:#ddd;
+	margin:auto;
+}
+
+.name{
+	font-size:17px;
+	font-weight:700;
+	margin-top:8px;
+}
+
+.role{
+	font-size:14px;
+	color:#8BFF00;
+}
+
+/* FOOTER */
+.footer{
+	text-align:center;
+	font-size:12px;
+	opacity:.9;
+	padding:14px 0 18px;
+	flex-shrink:0;
+}
+
+.by-name{
+	font-weight:800;
+	color:#8BFF00;
+}
+
+/* ===== RESPONSIVE BREAKPOINT ===== */
+
+@media (max-width: 900px){
+
+	.wrapper{
+		grid-template-columns:1fr;
+		padding:0 20px;
+	}
+
+	.left-card{
+		flex-direction:column;
+		text-align:center;
+	}
+
+	.separator{
+		display:none;
+	}
+
+	.time,
+	.date{
+		text-align:center;
+	}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+	<div class="logo-mitra-wrap">
+		<img src="logo-mitra.png" class="logo-mitra">
+	</div>
+	<div class="menu"></div>
+</div>
+
+<div class="title">
+	<h1>Sistem Presensi</h1>
+	<h2>SMK Syubbanul Wathon</h2>
+</div>
+
+<div class="wrapper">
+
+	<div class="card left-card">
+		<div class="logo-circle">
+			<img src="logo-garjo-smk.png">
+		</div>
+
+		<div class="separator"></div>
+
+		<div>
+			<div class="time" id="time"></div>
+			<div class="date" id="date"></div>
+			<input type="text" id="scanInput" class="scan-bar" 
+	placeholder="Tap kartu ..." 
+	readonly>
+
+
+		</div>
+	</div>
+
+	<div class="card right-card">
+		<h3>Selamat Datang!</h3>
+		<img src="foto.jpg" class="profile">
+		<div class="name">Nama</div>
+		<div class="role">Kelas</div>
+	</div>
+
+</div>
+
+<div class="footer">
+	Powered by <span class="by-name">Nama Anda</span> © 2026
+</div>
+
+
+<script>
+function updateClock(){
+	const d=new Date();
+	const h=d.getHours().toString().padStart(2,'0');
+	const m=d.getMinutes().toString().padStart(2,'0');
+	const s=d.getSeconds().toString().padStart(2,'0');
+	time.innerText=h+' : '+m+' : '+s;
+	date.innerText=d.toLocaleDateString("id-ID",{dateStyle:"full"});
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+<!-- Fullscreen & Auto Fokus & Hide Keyboard -->
+<script>
+document.addEventListener("click",function(){
+	if(!document.fullscreenElement){
+		document.documentElement.requestFullscreen();
+	}
+},{once:true});
+</script>
+
+<script>
+const scanInput = document.getElementById("scanInput");
+let buffer = "";
+let timer;
+
+document.addEventListener("keydown", function(e){
+	if(e.key === "Enter"){
+		if(buffer.length > 0){
+			console.log("SCANNED:", buffer);
+			scanInput.value = buffer;
+			buffer = "";
+		}
+		return;
+	}
+
+	if(e.key.length === 1){
+		buffer += e.key;
+		clearTimeout(timer);
+		timer = setTimeout(()=> buffer="", 100);
+	}
+});
+
+function focusScan(){
+	scanInput.focus();
+}
+
+window.addEventListener("load", focusScan);
+scanInput.addEventListener("blur", ()=> setTimeout(focusScan,100));
+</script>
+
+
+</body>
+</html>
